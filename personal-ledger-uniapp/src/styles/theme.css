@@ -1,0 +1,218 @@
+/* ============================================
+   Design Tokens — 「简记」设计系统 v2 · 纸面结算 × 行情看板
+   暖纸白底 + 墨黑正文 + 琥珀唯一强调 + 收支双语义色，
+   发丝线分区代替卡片阴影；数字一律等宽排版（Saira）。
+   分类图标沿用 7 色粉彩功能编码板（同分类恒同色）。
+   变量名与上一版保持一致，未重写页面零改动即可继承。
+   ============================================ */
+
+/* page 选择器承载同一份令牌：微信小程序 WXSS 不支持 :root，
+   H5 端由 :root 兜底，两端共用同一套变量。 */
+
+/* ── 数字字体：Saira（DIN 血统，结算/仪表数字的印刷载体）──
+   App / H5 webview 走本地 woff2；小程序端自动回退系统字体栈。 */
+@font-face {
+  font-family: "Saira";
+  src: url("/static/fonts/saira-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Saira";
+  src: url("/static/fonts/saira-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Saira";
+  src: url("/static/fonts/saira-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+page,
+:root {
+  /* ── Brand ── 墨黑主控（正文/主按钮/选中态），琥珀为唯一强调色 */
+  --color-primary: #1a1c1a;
+  --color-primary-light: #3a3d3a;
+  --color-primary-lighter: #5a5d58;
+  --color-primary-rgb: 26, 28, 26;
+
+  /* Accent — 结算琥珀：账期/选中态/FAB/活跃数据；小号文字用 deep 保证对比度 */
+  --color-accent: #d97706;
+  --color-accent-light: #fbeedb;
+  --color-accent-rgb: 217, 119, 6;
+  --color-accent-deep: #b45309;
+
+  /* Semantic — 财务语义色，只给数据，不做装饰 */
+  --color-success: #12805c;
+  --color-success-light: #e4f3ed;
+  --color-success-rgb: 18, 128, 92;
+  --color-danger: #c93a3a;
+  --color-danger-light: #faeaea;
+  --color-danger-rgb: 201, 58, 58;
+  --color-warning: #b45309;
+  --color-warning-light: #fbeedb;
+  --color-warning-text: #92400e;
+  --color-info: #4c5fd5;
+  --color-info-light: #e7eafb;
+
+  /* Surface — 暖纸白场 */
+  --color-bg: #f4f4f0;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ecebe4;
+
+  /* Text — 中性暖灰阶（均满足纸面底 AA 对比） */
+  --color-text: #232522;
+  --color-text-secondary: #5d5c54;
+  --color-text-tertiary: #717065;
+  --color-text-inverse: #f8f8f5;
+  --color-text-heading: #161815;
+
+  /* Border — 发丝线分区系统 */
+  --color-border: #e5e3da;
+  --color-border-input: #dddad0;
+  --color-divider: #e8e6de;
+  --hairline: 1rpx;
+
+  /* Overlay / 语义色描边 */
+  --color-overlay: rgba(22, 24, 21, 0.45);
+  --color-success-border: rgba(var(--color-success-rgb), 0.2);
+  --color-warning-border: rgba(var(--color-warning-rgb), 0.24);
+
+  /* Disabled */
+  --color-disabled-bg: #ecebe4;
+  --color-disabled-text: #a3a298;
+
+  /* ── Radius — 收敛的圆角：编辑排版感，不再是气泡感 ── */
+  --radius-xs: 6rpx;
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-xl: 20rpx;
+  --radius-2xl: 24rpx;
+  --radius-3xl: 28rpx;
+  --radius-full: 999rpx;
+
+  /* ── Shadows — 阴影只属于悬浮物（TabBar/FAB/弹窗），版面层次靠发丝线 ── */
+  --shadow-xs: 0 2rpx 6rpx rgba(22, 24, 21, 0.03);
+  --shadow-sm: 0 2rpx 10rpx rgba(22, 24, 21, 0.05);
+  --shadow-md: 0 8rpx 24rpx rgba(22, 24, 21, 0.08);
+  --shadow-lg: 0 12rpx 32rpx rgba(22, 24, 21, 0.1);
+  --shadow-xl: 0 16rpx 48rpx rgba(22, 24, 21, 0.16);
+  --shadow-primary: 0 8rpx 20rpx rgba(26, 28, 26, 0.18);
+  --shadow-accent: 0 8rpx 20rpx rgba(217, 119, 6, 0.28);
+  --shadow-success: none;
+  --shadow-danger: none;
+  --shadow-glass: 0 8rpx 24rpx rgba(22, 24, 21, 0.06);
+  --shadow-card: 0 2rpx 8rpx rgba(22, 24, 21, 0.04);
+  --shadow-tabbar: 0 12rpx 36rpx rgba(22, 24, 21, 0.14);
+
+  /* ── 分类粉彩功能色板（同分类恒同色，id 取色） ── */
+  --cat-yellow: #f6e7b8;
+  --cat-yellow-deep: #92610a;
+  --cat-pink: #f8dbd6;
+  --cat-pink-deep: #b33b2e;
+  --cat-blue: #dce3f8;
+  --cat-blue-deep: #3d51b8;
+  --cat-orange: #f9e3c8;
+  --cat-orange-deep: #a05208;
+  --cat-green: #d8eedf;
+  --cat-green-deep: #197a5a;
+  --cat-purple: #e8e2f8;
+  --cat-purple-deep: #5f35b8;
+  --cat-gray: #ecebe4;
+  --cat-gray-deep: #55544c;
+
+  /* ── Spacing ── */
+  --space-2xs: 4rpx;
+  --space-xs: 8rpx;
+  --space-sm: 12rpx;
+  --space-md: 16rpx;
+  --space-lg: 24rpx;
+  --space-xl: 32rpx;
+  --space-2xl: 40rpx;
+  --space-3xl: 48rpx;
+  --space-4xl: 64rpx;
+  --space-5xl: 80rpx;
+
+  /* ── Layout — 悬浮 TabBar 让位 ── */
+  --tabbar-height: 124rpx;
+  --page-bottom-space: calc(var(--tabbar-height) + var(--space-3xl) + env(safe-area-inset-bottom));
+
+  /* ── Typography ── */
+  --font-2xs: 18rpx;
+  --font-xs: 20rpx;
+  --font-sm: 22rpx;
+  --font-md: 24rpx;
+  --font-base: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-2xl: 42rpx;
+  --font-3xl: 52rpx;
+  --font-4xl: 64rpx;
+  --font-5xl: 76rpx;
+  --font-6xl: 96rpx;
+
+  /* 数字/展示专用字号（财务排版档位，勿用于正文） */
+  --font-kpi: 56rpx;       /* 区块主数字 */
+  --font-hero: 144rpx;     /* 页面焦点数字（结余，结算报告版面） */
+  --font-stat-sm: 34rpx;   /* 紧凑卡片金额 */
+  --font-stat-lg: 56rpx;   /* 行情带金额 */
+  --font-keypad: 108rpx;   /* 记账页金额显示区 */
+
+  /* Weight */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line Height */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Letter Spacing */
+  --tracking-heading: 0rpx;
+  --tracking-body: 0rpx;
+  --tracking-caption: 0.5rpx;
+  --tracking-amount: -0.5rpx;
+
+  /* ── Transitions — 统一平滑减速曲线；按压反馈用轻微缩放而非回弹 ── */
+  --ease-out-expo: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-back: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.15s var(--ease-out-expo);
+  --transition-normal: 0.2s var(--ease-out-expo);
+  --transition-slow: 0.3s var(--ease-out-expo);
+  --transition-spring: 0.35s var(--ease-out-back);
+
+  /* ── Z-index ── */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 500;
+  --z-modal: 999;
+  --z-toast: 1000;
+
+  /* ── Financial Typography ── 结算数字用 Saira，正文用系统中文栈；
+     中英混排（年月等）用 mixed 栈：数字落 Saira，中文落系统黑体 */
+  --font-amount: "Saira", "DIN Alternate", "Bahnschrift", "Helvetica Neue", "Arial", sans-serif;
+  --font-numeric-mixed: "Saira", "DIN Alternate", "Bahnschrift", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif;
+}
+
+/* 浏览器表面同属设计：选区与输入光标取自调色板，杜绝 webview 默认件 */
+::selection {
+	background: rgba(var(--color-accent-rgb), 0.24);
+}
+
+input,
+textarea {
+	caret-color: var(--color-accent-deep);
+}
+
+/* 暗色模式已明确移除（既有决定），全局锁定浅色纸面。 */

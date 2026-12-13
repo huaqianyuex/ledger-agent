@@ -1,0 +1,139 @@
+{
+	"pages": [
+		{
+			"path": "pages/dashboard/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/records/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/categories/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/user/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/ledgers/index",
+			"style": {
+				"navigationBarTitleText": "家庭账本",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/login/index",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/register/index",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/password/index",
+			"style": {
+				"navigationBarTitleText": "修改密码",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/records/add-edit",
+			"style": {
+				"navigationBarTitleText": "记账",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/membership/index",
+			"style": {
+				"navigationBarTitleText": "会员中心",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/recharge/index",
+			"style": {
+				"navigationBarTitleText": "充值记录",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/ai-chat/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "black",
+				"app-plus": {
+					"softinputMode": "adjustResize"
+				}
+			}
+		},
+		{
+			"path": "pages/ai-history/index",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "black"
+			}
+		},
+		{
+			"path": "pages/ai-profile/index",
+			"style": {
+				"navigationBarTitleText": "财务画像",
+				"navigationBarBackgroundColor": "#F4F4F0",
+				"navigationBarTextStyle": "black"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "简记",
+		"navigationBarBackgroundColor": "#F4F4F0",
+		"backgroundColor": "#F4F4F0",
+		"backgroundTextStyle": "dark",
+		"rpxCalcMaxDeviceWidth": 480,
+		"rpxCalcBaseDeviceWidth": 390
+	},
+
+	"easycom": {
+		"autoscan": true,
+		"custom": {
+			"^TabBar$": "@/components/TabBar.vue"
+		}
+	},
+	"condition" : { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
+		]
+	}
+}

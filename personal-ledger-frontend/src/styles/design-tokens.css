@@ -1,0 +1,717 @@
+/* ============================================================
+   Design Tokens - Personal Ledger App
+   Slate Cyan & Teal — Low-saturation, high-trust finance aesthetic
+
+   ⚠ 本文件**不再持有任何真值**（既无颜色字面量，也无尺寸字面量）。
+     唯一真值来源：
+       · 颜色   → src/theme/palette.js  由 applyPalette() 写入 :root
+       · 标量   → src/theme/tokens.js   由 applyTokens()  写入 :root
+     二者均在 main.jsx 中于 React 渲染前同步执行，因此不存在首帧缺变量。
+
+     本文件只保留三类内容：
+       1. 由其他变量推导的**别名**（改源变量即自动跟随）
+       2. 结构性工具类 / 布局原语
+       3. 全局基线样式（字体、滚动条、选中态、降低动效偏好）
+   ============================================================ */
+
+:root {
+  /* ── 语义别名（由 palette 派生，无需在别处重复定义） ── */
+  /* 账本语义：收入 = 成功色，支出 = 危险色 */
+  --color-income: var(--color-success);
+  --color-expense: var(--color-danger);
+
+  /* 品牌渐变。刻意分成两支 —— 二者对"上面压不压文字"的要求相反：
+     · --gradient-primary（亮）：只用于承载图标的色块（Logo 方块、FAB），其上无文字
+     · --gradient-brand  （暗）：用于承载白字的区域（登录页品牌区），
+       保证最亮端 #0e7490 上白字仍有 5.4:1，满足 WCAG AA */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  --gradient-brand: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+}
+
+/* ============================================================
+   Base — 字体、滚动条、选中态
+   ============================================================ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 纤细滚动条：默认滚动条在浅色界面上过于笨重，且与卡片圆角不协调 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::selection {
+  background: var(--color-primary-border);
+  color: var(--color-primary-deep);
+}
+
+/* 键盘可达性：仅键盘聚焦时显示轮廓，不干扰鼠标点击 */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Layout Primitives — CSS Grid & Flexbox
+   All sizing follows the 4pt grid defined in tokens.js.
+   ============================================================ */
+
+/* ── Flex Utilities ── */
+.flex         { display: flex; }
+.flex-col     { display: flex; flex-direction: column; }
+.flex-center  { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-start   { display: flex; align-items: center; justify-content: flex-start; }
+.flex-wrap    { flex-wrap: wrap; }
+.flex-1       { flex: 1; min-width: 0; }
+.shrink-0     { flex-shrink: 0; }
+.items-start  { align-items: flex-start; }
+.items-end    { align-items: flex-end; }
+
+/* ── CSS Grid Layout Primitives ── */
+
+/* KPI 统计行：手机 3 列等宽紧凑；桌面 3 列标准间距 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-base);
+  margin-bottom: var(--space-base);
+}
+
+/* 通用双列网格 */
+.col-2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+/* 7:3 内容–辅助布局（趋势图 + 环形图） */
+.col-7-3-grid {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: var(--space-lg);
+}
+
+/* 自适应卡片网格（最小列宽 260px，自动换行） */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* ── Gap Tokens ── */
+.gap-xs   { gap: var(--space-xs); }
+.gap-sm   { gap: var(--space-sm); }
+.gap-md   { gap: var(--space-md); }
+.gap-base { gap: var(--space-base); }
+.gap-lg   { gap: var(--space-lg); }
+.gap-xl   { gap: var(--space-xl); }
+.gap-2xl  { gap: var(--space-2xl); }
+
+/* ── Margin Helpers ── */
+.mt-xs   { margin-top: var(--space-xs); }
+.mt-sm   { margin-top: var(--space-sm); }
+.mt-base { margin-top: var(--space-base); }
+.mt-lg   { margin-top: var(--space-lg); }
+.mt-xl   { margin-top: var(--space-xl); }
+.mt-2xl  { margin-top: var(--space-2xl); }
+
+.mb-xs   { margin-bottom: var(--space-xs); }
+.mb-sm   { margin-bottom: var(--space-sm); }
+.mb-base { margin-bottom: var(--space-base); }
+.mb-lg   { margin-bottom: var(--space-lg); }
+.mb-xl   { margin-bottom: var(--space-xl); }
+.mb-2xl  { margin-bottom: var(--space-2xl); }
+
+/* ============================================================
+   Surfaces
+   ============================================================ */
+
+/* 基础卡片：细描边 + 柔和阴影，hover 提升层次 */
+.card-base {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--color-surface);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+.card-base:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* 浮起卡片：更强阴影，用于高亮/特色内容 */
+.card-elevated {
+  box-shadow: var(--shadow-md);
+}
+.card-elevated:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* 左侧语义色边框卡片 */
+.card-accent-income  { border-left: 3px solid var(--color-success); }
+.card-accent-expense { border-left: 3px solid var(--color-danger); }
+.card-accent-primary { border-left: 3px solid var(--color-primary); }
+.card-accent-info    { border-left: 3px solid var(--color-info); }
+
+/* KPI 统计卡（原型 dashboard/admin-dashboard 口径）：左缘 4px 语义色边框。
+   与 .card-accent-* 的 3px 区分：KPI 卡是页面级主指标，边框更重。 */
+.kpi-card {
+  border-left: 4px solid var(--color-primary);
+}
+.kpi-card--income  { border-left-color: var(--color-success); }
+.kpi-card--expense { border-left-color: var(--color-danger); }
+.kpi-card--balance { border-left-color: var(--color-primary); }
+.kpi-card--primary { border-left-color: var(--color-primary); }
+.kpi-card--info    { border-left-color: var(--color-info); }
+.kpi-card--warning { border-left-color: var(--color-warning); }
+.kpi-card--accent  { border-left-color: var(--color-accent); }
+
+/* 列表卡筛选栏（原型 records/admin-* 口径）：表格卡顶部的筛选区，
+   与表体以 1px 分隔，底色用页面底色调出层次 */
+.filter-bar {
+  padding: var(--space-base) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.filter-bar__count {
+  margin-left: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+/* 分类/预算卡网格（原型 categories/budgets 口径） */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-base);
+}
+.cat-grid > * {
+  position: relative;
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+.cat-grid > *:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+/* 虚线「添加」占位卡（原型 categories 末尾） */
+.cat-grid__add {
+  border-style: dashed !important;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.cat-grid__add:hover {
+  border-color: var(--color-primary) !important;
+  background: var(--color-bg-subtle);
+  color: var(--color-primary);
+}
+/* 分类卡内部布局（原型：图标圆 + 名称，hover 更多） */
+.cat-grid__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+.cat-grid__more {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.cat-grid__more:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-bg);
+}
+.cat-grid__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cat-grid__icon--add {
+  background: var(--color-bg-subtle);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-tertiary);
+}
+.cat-grid__name {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+/* 预算分类卡：超支时红色描边环（原型 budgets 口径） */
+.budget-card--over {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+/* 遮罩层：移动端侧边栏 / 抽屉共用。抽成类避免各处手写 rgba */
+.overlay-mask {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+
+/* 账本式金额排版：等宽数字，多行金额纵向对齐 */
+.money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
+}
+
+.text-primary   { color: var(--color-text); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary  { color: var(--color-text-tertiary); }
+.text-success   { color: var(--color-success); }
+.text-danger    { color: var(--color-danger); }
+.text-info      { color: var(--color-info); }
+.text-warning   { color: var(--color-warning); }
+
+.text-xs   { font-size: var(--font-size-xs); }
+.text-sm   { font-size: var(--font-size-sm); }
+.text-base { font-size: var(--font-size-base); }
+.text-md   { font-size: var(--font-size-md); }
+.text-lg   { font-size: var(--font-size-lg); }
+.text-xl   { font-size: var(--font-size-xl); }
+.text-2xl  { font-size: var(--font-size-2xl); }
+
+.font-normal   { font-weight: var(--font-weight-normal); }
+.font-medium   { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold     { font-weight: var(--font-weight-bold); }
+
+.leading-tight   { line-height: var(--line-height-tight); }
+.leading-base    { line-height: var(--line-height-base); }
+.leading-relaxed { line-height: var(--line-height-relaxed); }
+
+.tracking-tight { letter-spacing: -0.02em; }
+.tracking-wide  { letter-spacing: 0.05em; }
+.truncate       { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Surface & Background ── */
+.bg-page    { background-color: var(--color-bg); }
+.bg-subtle  { background-color: var(--color-bg-subtle); }
+.bg-surface { background-color: var(--color-surface); }
+
+/* ── Border & Radius ── */
+.border        { border: 1px solid var(--color-border); }
+.border-top    { border-top: 1px solid var(--color-border); }
+.border-bottom { border-bottom: 1px solid var(--color-border); }
+
+.rounded-sm   { border-radius: var(--radius-sm); }
+.rounded-md   { border-radius: var(--radius-md); }
+.rounded-lg   { border-radius: var(--radius-lg); }
+.rounded-xl   { border-radius: var(--radius-xl); }
+.rounded-2xl  { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* ── Layout Utils ── */
+.overflow-hidden { overflow: hidden; }
+.overflow-auto   { overflow: auto; }
+.min-w-0         { min-width: 0; }
+.w-full          { width: 100%; }
+.h-full          { height: 100%; }
+
+/* ============================================================
+   Decorative Primitives
+   ============================================================ */
+
+/* ── Icon Containers ── */
+.gradient-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.gradient-icon--success          { background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success-light) 100%); }
+.gradient-icon--danger           { background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-light) 100%); }
+.gradient-icon--primary          { background: var(--gradient-primary); }
+.gradient-icon--info             { background: linear-gradient(135deg, var(--color-info) 0%, var(--color-info-light) 100%); }
+.gradient-icon--warning          { background: linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-light) 100%); }
+.gradient-icon--accent           { background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%); }
+.gradient-icon--balance-positive { background: var(--gradient-primary); }
+.gradient-icon--balance-negative { background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-light) 100%); }
+
+/* ── Color Dot (SectionTitle decoration) ── */
+.color-dot          { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full); flex-shrink: 0; }
+.color-dot--danger  { background: var(--color-danger); }
+.color-dot--success { background: var(--color-success); }
+.color-dot--primary { background: var(--color-primary); }
+.color-dot--info    { background: var(--color-info); }
+.color-dot--warning { background: var(--color-warning); }
+.color-dot--accent  { background: var(--color-accent); }
+
+/* ── Progress Bar ── */
+.progress-bar-track {
+  width: 64px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-secondary);
+  overflow: hidden;
+}
+.progress-bar-track--wide {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-secondary);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transition: width var(--transition-slow);
+}
+.progress-bar-fill--success { background: var(--color-success); }
+.progress-bar-fill--danger  { background: var(--color-danger); }
+.progress-bar-fill--info    { background: var(--color-info); }
+.progress-bar-fill--warning { background: var(--color-warning); }
+
+/* ── Logo Gradient ── */
+.logo-gradient { background: var(--gradient-primary); }
+
+/* ============================================================
+   Page Structure
+   ============================================================ */
+
+.page-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-base);
+  gap: var(--space-base);
+}
+.page-header__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.page-header__subtitle {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-title__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.section-title__text {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+/* ── Table Action & Toolbar ── */
+.table-action { padding: 4px 8px; }
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-base);
+}
+
+/* ── Sidebar Menu hover (Drawer fallback) ── */
+.menu-item-hover {
+  transition: background-color var(--transition-fast);
+  border-radius: var(--radius-md);
+}
+.menu-item-hover:hover {
+  background-color: var(--color-bg-subtle) !important;
+}
+
+/* ── 侧边栏激活项：原型口径 = 浅主色底 + 左缘 3px 主色条。
+   antd inline Menu 的选中态只有底色，这里用 inset shadow 补左缘条，
+   避免 border 造成文字 3px 位移。 */
+.ant-menu-inline .ant-menu-item-selected {
+  background: var(--color-primary-bg) !important;
+  color: var(--color-primary) !important;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+/* ── FAB (Floating Action Button — Mobile) ── */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-fab);
+  z-index: var(--z-fab);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.fab:hover  { transform: scale(1.06); box-shadow: var(--shadow-fab-hover); }
+.fab:active { transform: scale(0.97); }
+
+/* ── AI Session Items ── */
+.session-item {
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+.session-item:hover         { background-color: var(--color-bg-subtle); }
+.session-item--active       { background-color: var(--color-primary-bg); border-color: var(--color-primary-border); }
+.session-item--selected     { border-color: var(--color-primary); }
+.session-item-actions       { display: none; gap: 4px; }
+.session-item:hover .session-item-actions { display: inline-flex; }
+
+/* ── Command Palette (⌘K) ── */
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  backdrop-filter: blur(2px);
+  z-index: var(--z-modal);
+  cursor: pointer;
+}
+.cmdk-panel {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  z-index: calc(var(--z-modal) + 1);
+  overflow: hidden;
+}
+.cmdk-input {
+  display: block;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 16px;
+  font-size: var(--font-size-md);
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  box-sizing: border-box;
+}
+.cmdk-input::placeholder { color: var(--color-text-tertiary); }
+.cmdk-list {
+  max-height: 320px;
+  overflow: auto;
+  padding: 6px;
+}
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+.cmdk-item--active { background: var(--color-primary-bg); }
+.cmdk-item__icon { color: var(--color-text-secondary); display: inline-flex; }
+.cmdk-item__label { flex: 1; min-width: 0; }
+.cmdk-item__hint { font-size: var(--font-size-sm); color: var(--color-text-tertiary); }
+.cmdk-empty {
+  padding: 20px;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================================
+   Animation
+   ============================================================ */
+
+/* ── Animated Route ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animated-route {
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+/* ── Chat Typing & Cursor ── */
+@keyframes chatDotBlink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.chat-typing   { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; }
+.chat-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-tertiary);
+  animation: chatDotBlink 1.2s infinite ease-in-out;
+}
+.chat-typing i:nth-child(2) { animation-delay: 0.15s; }
+.chat-typing i:nth-child(3) { animation-delay: 0.3s; }
+.chat-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: fadeIn 0.8s step-start infinite alternate;
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+
+/* Mobile < 768px */
+@media (max-width: 767px) {
+  .stats-grid {
+    gap: var(--space-sm);
+  }
+  .col-2-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-base);
+  }
+  .col-7-3-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-base);
+  }
+  .auto-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+    margin-bottom: var(--space-base);
+  }
+  .page-header__title {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Tablet ≥ 768px */
+@media (min-width: 768px) {
+  .stats-grid   { gap: var(--space-base); }
+  .col-2-grid   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-7-3-grid { grid-template-columns: 7fr 3fr; }
+}
+
+/* 窄平板区间：7:3 双栏挤不下右侧环形图，降为单列 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .col-7-3-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

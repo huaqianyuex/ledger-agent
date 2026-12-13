@@ -1,0 +1,12 @@
+# 开发 / 测试依赖：pip install -r requirements-dev.txt
+pytest>=8.0.0
+httpx>=0.27.0
+# ⚠️ 必需：tests/ 下有大量 async 用例（test_ai_endpoints / test_faq_retriever /
+# test_analyze_chain / test_memory / test_observability 等），靠 @pytest.mark.asyncio 运行。
+# 此前未声明，属「靠开发机环境碰巧装上了」——换机器/换 venv 会直接 collection error。
+# 注意 1.x 默认 asyncio_mode=strict，故每个 async 用例都显式带标记，不依赖 ini 配置。
+pytest-asyncio>=0.23
+# ⚠️ 必需：tests/test_ledger.py 等用例用 sqlite+aiosqlite:///:memory: 建真库跑
+# 家庭账本回归（conftest 的 DATABASE_URL 只是默认占位）。此前未声明，
+# 换机器会 ModuleNotFoundError: aiosqlite。
+aiosqlite>=0.19

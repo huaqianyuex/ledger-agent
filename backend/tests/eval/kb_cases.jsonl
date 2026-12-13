@@ -1,0 +1,20 @@
+{"query": "工资到手后怎么分配比较合理", "expect_titles": ["50/30/20预算法则"], "note": "同义改写：不出现『50/30/20』字面"}
+{"query": "什么是50/30/20法则", "expect_titles": ["50/30/20预算法则"]}
+{"query": "个税起征点是多少", "expect_titles": ["个人所得税起征点与税率"], "note": "专有名词直查"}
+{"query": "房贷利息能不能抵个税", "expect_titles": ["住房租金与房贷利息抵扣"], "note": "跨条目易混：答案在第9条不是第2条"}
+{"query": "租房可以扣税吗", "expect_titles": ["住房租金与房贷利息抵扣"], "note": "同义改写"}
+{"query": "应急金要留多少", "expect_titles": ["应急备用金"]}
+{"query": "应急的钱放哪里合适", "expect_titles": ["应急备用金"], "note": "同义改写"}
+{"query": "复利是什么意思", "expect_titles": ["复利效应"]}
+{"query": "本金翻倍要几年", "expect_titles": ["复利效应"], "note": "72法则的口语化问法"}
+{"query": "信用卡最低还款有什么坑", "expect_titles": ["信用卡全额还款与最低还款"]}
+{"query": "分期手续费贵不贵", "expect_titles": ["信用卡全额还款与最低还款"], "note": "同义改写"}
+{"query": "钱放着不动会贬值吗", "expect_titles": ["通货膨胀对储蓄的影响"], "note": "通胀的口语化"}
+{"query": "坚持记账有什么方法", "expect_titles": ["记账的三个关键习惯"]}
+{"query": "征信逾期记录会留多久", "expect_titles": ["个人征信报告"]}
+{"query": "换汇怎么省手续费", "expect_titles": ["汇率与换汇成本"]}
+{"query": "我这个月花了多少钱", "expect_titles": [], "note": "负例：数据型问句应走账单查询"}
+{"query": "上月餐饮占比多少", "expect_titles": [], "note": "负例：统计型问句"}
+{"query": "帮我把午饭35块记一下", "expect_titles": [], "note": "负例：记账指令"}
+{"query": "这个月支出排名前三的是什么", "expect_titles": [], "note": "负例：统计型问句"}
+{"query": "我的储蓄率怎么样", "expect_titles": [], "note": "负例：个人数据问句"}

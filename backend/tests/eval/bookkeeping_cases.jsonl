@@ -1,0 +1,30 @@
+{"message": "午饭花了30", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 30.0, "type": 0, "category_name": "餐饮", "date": "2026-11-02"}]}, "note": "单笔无日期"}
+{"message": "早餐一个包子6块", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 6.0, "type": 0, "category_name": "餐饮", "date": "2026-11-02"}]}, "note": "单笔无日期"}
+{"message": "今天打车花了25", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 25.0, "type": 0, "category_name": "交通", "date": "2026-11-02"}]}, "note": "单笔带今天"}
+{"message": "地铁通勤花了4元", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 4.0, "type": 0, "category_name": "交通", "date": "2026-11-02"}]}, "note": "单笔无日期"}
+{"message": "买了一件外套299块", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 299.0, "type": 0, "category_name": "购物", "date": "2026-11-02"}]}, "note": "单笔无日期"}
+{"message": "充了个话费50", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 50.0, "type": 0, "category_name": "通讯", "date": "2026-11-02"}]}, "note": "单笔无日期"}
+{"message": "中午和同事吃火锅人均88", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 88.0, "type": 0, "category_name": "餐饮", "date": "2026-11-02"}]}, "note": "金额藏在人均里"}
+{"message": "打车回家23块5", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 23.5, "type": 0, "category_name": "交通", "date": "2026-11-02"}]}, "note": "「23块5」小数口径"}
+{"message": "昨天买奶茶18", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 18.0, "type": 0, "category_name": "餐饮", "date": "2026-11-01"}]}, "note": "相对日期昨天"}
+{"message": "昨天加油200块", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 200.0, "type": 0, "category_name": "交通", "date": "2026-11-01"}]}, "note": "相对日期昨天"}
+{"message": "前天买菜花了56", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 56.0, "type": 0, "category_name": "购物", "date": "2026-10-31"}]}, "note": "相对日期前天"}
+{"message": "大前天看电影花了45", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 45.0, "type": 0, "category_name": "娱乐", "date": "2026-10-30"}]}, "note": "相对日期大前天"}
+{"message": "上周五给孩子交兴趣班费用500", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 500.0, "type": 0, "category_name": "教育", "date": "2026-10-23"}]}, "note": "上周五=2026-10-23（今天周一）"}
+{"message": "上周日随份子600", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 600.0, "type": 0, "category_name": "人情", "date": "2026-10-25"}]}, "note": "上周日=2026-10-25"}
+{"message": "今天买药39块9", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 39.9, "type": 0, "category_name": "医疗", "date": "2026-11-02"}]}, "note": "「39块9」小数口径"}
+{"message": "昨天超市买东西花了128", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 128.0, "type": 0, "category_name": "购物", "date": "2026-11-01"}]}, "note": "相对日期+模糊品类"}
+{"message": "昨天打车35，晚饭68", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 35.0, "type": 0, "category_name": "交通", "date": "2026-11-01"}, {"amount": 68.0, "type": 0, "category_name": "餐饮", "date": "2026-11-01"}]}, "note": "多笔 + 相对日期"}
+{"message": "今天买早饭6块，中午外卖25", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 6.0, "type": 0, "category_name": "餐饮", "date": "2026-11-02"}, {"amount": 25.0, "type": 0, "category_name": "餐饮", "date": "2026-11-02"}]}, "note": "同日多笔同分类"}
+{"message": "前天话费30，昨天加油200", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 30.0, "type": 0, "category_name": "通讯", "date": "2026-10-31"}, {"amount": 200.0, "type": 0, "category_name": "交通", "date": "2026-11-01"}]}, "note": "多笔跨日不同分类"}
+{"message": "昨天买了电影票两张90，爆米花35", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 90.0, "type": 0, "category_name": "娱乐", "date": "2026-11-01"}, {"amount": 35.0, "type": 0, "category_name": "娱乐", "date": "2026-11-01"}]}, "note": "数量词「两张90」"}
+{"message": "昨天发工资8500", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 8500.0, "type": 1, "category_name": "工资", "date": "2026-11-01"}]}, "note": "收入单笔"}
+{"message": "今天收到红包66", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 66.0, "type": 1, "category_name": "红包", "date": "2026-11-02"}]}, "note": "收入单笔"}
+{"message": "昨天做兼职赚了150", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 150.0, "type": 1, "category_name": "兼职", "date": "2026-11-01"}]}, "note": "收入+相对日期"}
+{"message": "今天理财收益到账120", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"amount": 120.0, "type": 1, "category_name": "理财", "date": "2026-11-02"}]}, "note": "收入口语「到账」"}
+{"message": "买了一件衣服", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"category_name": "购物"}]}, "note": "缺金额→应进 clarify，仅比对分类（amount 不比对）"}
+{"message": "打车回家", "today": "2026-11-02", "expect": {"intent": "bookkeeping", "items": [{"category_name": "交通"}]}, "note": "缺金额→应进 clarify"}
+{"message": "今天天气不错", "today": "2026-11-02", "expect": {"intent": "chitchat", "items": []}, "note": "非消费"}
+{"message": "你叫什么名字", "today": "2026-11-02", "expect": {"intent": "chitchat", "items": []}, "note": "非消费"}
+{"message": "这个月我花了多少钱", "today": "2026-11-02", "expect": {"intent": "query", "items": []}, "note": "查询意图，不该入账"}
+{"message": "上个月餐饮支出是多少", "today": "2026-11-02", "expect": {"intent": "query", "items": []}, "note": "查询意图，不该入账"}

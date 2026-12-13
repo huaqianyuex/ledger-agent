@@ -1,0 +1,49 @@
+# ---- 敏感配置（绝不提交）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.p7b
+credentials
+secrets.json
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.tox/
+
+# ---- Node ----
+node_modules/
+dist/
+build/
+.vite/
+
+# ---- 日志 ----
+*.log
+npm-debug.log*
+
+# ---- 运行时数据 ----
+uploads/
+data/
+chroma_data/
+*.pid
+
+# ---- 本地工具 / 会话状态（内部工作文件）----
+.stepcode/
+.impeccable/
+.atomcode/
+**/settings.local.json
+.DS_Store
+Thumbs.db
+nul

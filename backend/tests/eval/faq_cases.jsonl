@@ -1,0 +1,20 @@
+{"query": "如何添加一笔消费记录？", "expect_ids": [1], "note": "标准问法 id1 记账操作"}
+{"query": "如何查看我的账单？", "expect_ids": [2], "note": "标准问法 id2 账单查询"}
+{"query": "系统支持哪些消费类型？", "expect_ids": [3], "note": "标准问法 id3 功能介绍"}
+{"query": "如何设置预算？", "expect_ids": [4], "note": "标准问法 id4 预算管理"}
+{"query": "数据会保存多久？", "expect_ids": [5], "note": "标准问法 id5 技术支持"}
+{"query": "如何导出账单？", "expect_ids": [6], "note": "标准问法 id6 数据管理"}
+{"query": "什么是储蓄率？", "expect_ids": [7], "note": "标准问法 id7 财务知识"}
+{"query": "如何分析消费趋势？", "expect_ids": [8], "note": "标准问法 id8 财务分析"}
+{"query": "怎么记一笔账", "expect_ids": [1], "note": "口语变体"}
+{"query": "账单在哪里看", "expect_ids": [2], "note": "口语变体"}
+{"query": "能记哪些类型的消费", "expect_ids": [3], "note": "口语变体"}
+{"query": "我想控制一下每月花销，在哪设上限", "expect_ids": [4], "note": "口语变体"}
+{"query": "我的数据会被删掉吗", "expect_ids": [5], "note": "口语变体"}
+{"query": "能把账单导出来吗", "expect_ids": [6], "note": "口语变体"}
+{"query": "储蓄率是什么意思", "expect_ids": [7], "note": "口语变体"}
+{"query": "怎么看我的消费趋势", "expect_ids": [8], "note": "口语变体"}
+{"query": "这个月餐饮花了多少", "expect_ids": [], "note": "负例：该走财务数据块，不该命中知识库"}
+{"query": "帮我记一笔打车费30元", "expect_ids": [], "note": "负例：该走记账链路"}
+{"query": "今天天气真不错", "expect_ids": [], "note": "负例：闲聊"}
+{"query": "我的钱都花哪了", "expect_ids": [], "note": "负例：财务数据向问法（P2 降级噪音的代表性问法）"}

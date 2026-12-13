@@ -1,0 +1,9 @@
+# 财务知识 RAG 可选依赖（M3）——不装也能跑：RAG_BACKEND=memory 为默认
+# 安装：pip install -r requirements-rag.txt
+# ⚠️ 两条硬约束（docs/AI对话模块重构方案_画像与知识RAG.md §六）：
+# 1. 装完必须 `pip check` 确认 httpx 仍为 <0.28（requirements.txt 硬约束，
+#    被 chromadb 连带升级会让全部端点测试爆 TypeError）；
+# 2. chromadb 近两年 API 有 breaking change，锁补丁版本，禁止 >= 裸版本；
+#    升级前先跑 tests/test_rag.py + chroma 冒烟（embedding_function=None 行为）。
+
+chromadb>=1.0,<2.0

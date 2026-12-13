@@ -1,0 +1,50 @@
+# FastAPI 核心
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# 数据库
+sqlalchemy[asyncio]>=2.0.0
+aiomysql>=0.2.0
+
+# 配置管理（os.getenv + dotenv，对齐参考项目风格）
+python-dotenv>=1.0.0
+
+# 数据校验
+pydantic>=2.0.0
+
+# 安全（bcrypt + JWT）
+bcrypt>=4.0.0
+PyJWT>=2.8.0
+
+# 文件上传（头像）
+python-multipart>=0.0.6
+
+# AI 能力（对话 / 消费分析 / Embedding 检索——核心功能依赖，务必安装；
+# routers/ai.py 与 ai/ 模块在顶层 import，缺失将导致应用无法启动）
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+
+# 语音转写（ai/stt.py 直接 import；当前是 langchain-openai 的传递依赖，
+# 显式声明避免上游改依赖时被动断链）
+#
+# ⚠️ 上限锁 <0.28 是硬约束，不要放开：fastapi 0.109 锁定 starlette 0.35.x，
+# 而 starlette 0.35 的 TestClient 仍以 TestClient(app, ...) 形式把 app=
+# 透传给 httpx.Client；httpx 0.28 移除了 Client.__init__ 的 app 参数，组合后
+# 一创建 TestClient 就 TypeError: Client.__init__() got an unexpected keyword
+# argument 'app'，导致 400+ 用例在 setup 阶段直接 ERROR、测试基线整体不可用。
+# 放开上限的唯一前提：fastapi/starlette 升级到已适配 httpx 0.28 的版本。
+httpx>=0.27.0,<0.28
+
+# 定时任务：软删物理清理（tasks/purge.py）。
+# ⚠️ 仍是**可选依赖**——tasks/purge.py 在 ImportError 时只记 warning 并跳过，
+# 不会让服务起不来。但不装就意味着被删除的会话与消息会永久堆积，
+# AI 相关表体积只增不减。生产环境建议安装：
+#   pip install apscheduler>=3.10
+apscheduler>=3.10
+
+# 限流共享后端（可选）：设置 REDIS_URL 后，邀请创建/接受、登录三桶、CSV 导出
+# 三处限流切到 Redis 共享计数（utils/throttle.py 的 RedisSlidingWindowRateLimiter /
+# RedisLoginThrottle），多 worker / 多副本部署不再各算各的。
+# ⚠️ 留空 REDIS_URL 或未安装 redis 时自动回退进程内滑动窗口，服务照常启动
+# （单 worker 行为不变）；生产多 worker 部署必须安装并配置。
+redis>=5.0.0
